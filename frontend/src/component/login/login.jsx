@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../hooks/useAuth";
 import lensifyImg from "../../assets/photos/lensify.jpg";
 import googleIcon from "../../assets/photos/google.png";
 import PhoneIcon from "../../assets/photos/phone.png";
@@ -7,6 +8,7 @@ import axios from "axios";
 
 export const Login = ({ setIsAuthenticated }) => {
   const navigate = useNavigate();
+  const { dispatch } = useAuth();
 
   const [step, setStep] = useState("email");
   const [email, setEmail] = useState("");
@@ -31,9 +33,20 @@ export const Login = ({ setIsAuthenticated }) => {
         { email, password },
         { withCredentials: true }
       );
+      
+      // Save token to localStorage
       localStorage.setItem("token", response.data.data.accesstoken);
-      setIsAuthenticated(true); // Update authentication state
-
+      
+      // Save user data to Auth Context
+      dispatch({
+        type: "LOGIN_SUCCESS",
+        payload: {
+          user: response.data.data.user,
+          token: response.data.data.accesstoken,
+        },
+      });
+      
+      setIsAuthenticated(true);
       navigate("/dashboard");
     } catch (error) {
       setError(

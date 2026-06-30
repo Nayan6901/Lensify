@@ -1,12 +1,12 @@
 import React from "react";
-import PrivateRoute from "./PrivateRoute";
+import { useAuth } from "../hooks/useAuth";
+import UserDashboard from "./UserDashboard";
+import AdminDashboard from "./AdminDashboard";
 
 const Dashboard = function Dashboard() {
-  return (
-    <div>
-      <h2>Welcome to your Dashboard!</h2>
-      {/* Add more dashboard content here */}
-    </div>
-  );
+  const { state } = useAuth();
+
+  return <>{state.role === "admin" ? <AdminDashboard /> : <UserDashboard />}</>;
 };
+
 export default Dashboard;

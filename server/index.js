@@ -11,6 +11,8 @@ import axios from "axios";
 import productRouter from "./route/product.route.js";
 import categoryRouter from "./route/category.route.js";
 import subcategoryRouter from "./route/subcategory.route.js";
+import cartRouter from "./route/cart.route.js";
+import adminRouter from "./route/admin.route.js";
 
 const app = express();
 app.use(
@@ -45,3 +47,5 @@ app.use("/api/user", userRouter);
 app.use("/api/products", productRouter);
 app.use("/api/categories", categoryRouter);
 app.use("/api/subcategories", subcategoryRouter);
+app.use("/api/cart", cartRouter);
+app.use("/api/admin", adminRouter);

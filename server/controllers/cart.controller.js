@@ -114,7 +114,7 @@ export async function getCartController(req, res) {
     });
   }
 }
-export async function updateitemquntity(req, res) {
+export async function updateItemQuantity(req, res) {
   try {
     const { userId } = req.params;
     const { productId, quantity } = req.body;
@@ -192,5 +192,38 @@ export async function deleteItemFromCart(req, res) {
       error: error.message,
       success: false,
     });
+  }
+}
+export async function clearCartController(req, res) {
+  try {
+    const { userId } = req.params;
+    if (!userId) {
+      return res.status(400).json({
+        success: false,
+        message: "User ID is required",
+      });
+    }
+    const cart = await cartModel.findOne({ user: userId });
+    if (!cart) {
+      return res.status(404).json({
+        success: false,
+        message: "Cart not found",
+      });
+    }
+    cart.items = [];
+    cart.totalPrice = 0;
+    await cart.save();
+    res.status(200).json({
+      success: true,
+      message: "Cart cleared successfully",
+      cart,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Internal server error",
+      success: false,
+      error: error.message
+    });
+
   }
 }

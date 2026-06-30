@@ -135,6 +135,14 @@ export async function loginUserController(request, response) {
       data: {
         accesstoken,
         refrestoken,
+        user: {
+          _id: user._id,
+          name: user.name,
+          email: user.email,
+          mobile: user.mobile,
+          role: user.role,
+          profilePic: user.profilePic,
+        },
       },
     });
     if (user.status !== "active") {
