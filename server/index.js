@@ -13,6 +13,7 @@ import categoryRouter from "./route/category.route.js";
 import subcategoryRouter from "./route/subcategory.route.js";
 import cartRouter from "./route/cart.route.js";
 import adminRouter from "./route/admin.route.js";
+import addressRouter from "./route/address.route.js";
 
 const app = express();
 app.use(
@@ -29,7 +30,7 @@ app.use(
     crossOriginResourcePolicy: false,
   })
 );
-const PORT = 8000 || process.env.PORT;
+const PORT = process.env.PORT || 8000;
 
 app.get("/", (request, response) => {
   //response from server
@@ -49,3 +50,4 @@ app.use("/api/categories", categoryRouter);
 app.use("/api/subcategories", subcategoryRouter);
 app.use("/api/cart", cartRouter);
 app.use("/api/admin", adminRouter);
+app.use("/api/address", addressRouter);
