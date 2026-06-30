@@ -96,15 +96,15 @@ export async function loginUserController(request, response) {
 
     if (!user || !password) {
       return response.status(400).json({
-        message: "please provide pass email",
+        message: "Please provide email and password",
         error: true,
         success: false,
       });
     }
 
-    if (!user) {
-      return response.status(404).json({
-        message: "User not found ",
+    if (user.status !== "active") {
+      return response.status(403).json({
+        message: "User is not active",
         error: true,
         success: false,
       });
@@ -129,7 +129,7 @@ export async function loginUserController(request, response) {
     response.cookie("accesstoken", accesstoken, cookieoption);
     response.cookie("refreshtoken", refrestoken, cookieoption);
     return response.status(200).json({
-      message: "login succesfully",
+      message: "Login successful",
       error: false,
       success: true,
       data: {
@@ -137,21 +137,15 @@ export async function loginUserController(request, response) {
         refrestoken,
         user: {
           _id: user._id,
-          name: user.name,
+          firstname: user.firstname,
+          lastname: user.lastname,
           email: user.email,
           mobile: user.mobile,
           role: user.role,
-          profilePic: user.profilePic,
+          avtar: user.avtar,
         },
       },
     });
-    if (user.status !== "active") {
-      return response.status(403).json({
-        message: "User is not active",
-        error: true,
-        success: false,
-      });
-    }
   } catch (error) {
     return response.status(500).json({
       message: error.message || error,
