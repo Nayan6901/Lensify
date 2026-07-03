@@ -14,13 +14,14 @@ import subcategoryRouter from "./route/subcategory.route.js";
 import cartRouter from "./route/cart.route.js";
 import adminRouter from "./route/admin.route.js";
 import addressRouter from "./route/address.route.js";
+import orderRouter from "./route/order.route.js";
 
 const app = express();
 app.use(
   cors({
     credentials: true,
     origin: process.env.FRONTEND_URL,
-  })
+  }),
 );
 app.use(express.json());
 app.use(cookieParser());
@@ -28,7 +29,7 @@ app.use(morgan());
 app.use(
   helmet({
     crossOriginResourcePolicy: false,
-  })
+  }),
 );
 const PORT = process.env.PORT || 8000;
 
@@ -51,3 +52,4 @@ app.use("/api/subcategories", subcategoryRouter);
 app.use("/api/cart", cartRouter);
 app.use("/api/admin", adminRouter);
 app.use("/api/address", addressRouter);
+app.use("/api/orders", orderRouter);
